@@ -1,0 +1,6 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# 镜像版本、APP_ENV、域名由 test/ 和 prod/ 各自指定
+resources:
+  - namespace.yaml
+  - web.yaml

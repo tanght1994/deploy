@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: public
+  namespace: f02
+spec:
+  ingressClassName: alb
+  rules:
+    - host: f02-test.tanght.xyz
+      http:
+        paths:
+          # ALB 按书写顺序逐条匹配，不按最长前缀，/api 必须写在 / 前面
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80
+    - host: api-f02-test.tanght.xyz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
